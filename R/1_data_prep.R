@@ -16,7 +16,6 @@
 # Библиотеки ===================================================================
 
 library(httr)
-library(readr)
 library(arrow)
 library(tidyverse)
 library(lubridate)
@@ -62,6 +61,7 @@ cpi <-
         )
 
 # Оборот розничной торговли (в текущих ценах!)
+tail(retail)
 
 retail <- rst_get(
   indicator = 'fedstat/indicator_31260',
