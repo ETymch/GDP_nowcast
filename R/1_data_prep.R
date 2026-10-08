@@ -147,9 +147,12 @@ df_q <-
   ) %>%
   mutate(
     across(
-      c(gdp, wf, retail, imoex, ipp),
+      c(gdp, retail, imoex, ipp),
       ~log(.x / first(.x))
     )
+  ) %>%
+  mutate(
+    wf = log(wf / wf[date == ymd('2017-01-01')])
   )
 
 df_q %>%

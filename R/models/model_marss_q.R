@@ -114,13 +114,18 @@ h <- 4 - (df %>% pull(date) %>% max) %>% quarter()
 
 # Прогноз до конца года
 
-fc_1 <- forecast(mod_1, h = h)
-
-fc_1_pred <- 
-  fc_1$pred %>% 
-  filter(.rownames == 'gdp',
-         t > nrow(df)) %>%
-  pull(estimate)
+if (h > 0) {
+  fc_1 <- forecast(mod_1, h = h)
+  
+  fc_1_pred <- fc_1$pred %>% 
+    filter(
+      .rownames == "gdp",
+      t > nrow(df)
+    ) %>%
+    pull(estimate)
+} else {
+  fc_1_pred <- c()
+}
 
 # Наукаст
 
@@ -131,7 +136,7 @@ p_nc <-
   is.na() %>%
   sum()
 
-nc_1_pred <- tail(t(mod_1$ytT), p_nc)[1]
+nc_1_pred <- tail(t(mod_1$ytT), p_nc)[,1]
 
 # Общее
 
