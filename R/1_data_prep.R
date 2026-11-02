@@ -61,7 +61,6 @@ cpi <-
         )
 
 # Оборот розничной торговли (в текущих ценах!)
-tail(retail)
 
 retail <- rst_get(
   indicator = 'fedstat/indicator_31260',
@@ -84,7 +83,8 @@ ipp <- rst_get(
   class = '1323500.029.31',
   labels = 1
 ) %>%
-  filter(measure == 'MOM') %>%
+  filter(measure == 'MOM',
+         geo == '643') %>%
   select(series_key, date = period, value) %>%
   arrange(date) %>%
   mutate(value = cumprod(value / 100) / (first(value)/100)
@@ -128,6 +128,8 @@ df %>%
   tail() %>%
   pull(gdp_yoy)
   
+df %>% View()
+
 df_q <-
   df %>%
   mutate(date = floor_date(date, unit = 'quarter')) %>%
