@@ -46,7 +46,8 @@ download_index <- function(index_code = "IMOEX") {
     GET(
       url,
       query = list(start = start, `iss.only` = block),
-      timeout(60)
+      timeout(60),
+      config(ssl_verifypeer = 0L)
     ) %>%
       stop_for_status() %>%
       content(as = "raw") %>%

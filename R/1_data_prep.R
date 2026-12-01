@@ -84,7 +84,8 @@ ipp <- rst_get(
   labels = 1
 ) %>%
   filter(measure == 'MOM',
-         geo == '643') %>%
+         is.na(status_reason)
+         ) %>%
   select(series_key, date = period, value) %>%
   arrange(date) %>%
   mutate(value = cumprod(value / 100) / (first(value)/100)
@@ -125,11 +126,8 @@ df <- bind_rows(
 
 df %>%
   mutate(gdp_yoy = gdp / lag(gdp, 12)) %>%
-  tail() %>%
-  pull(gdp_yoy)
+  tail(8)
   
-df %>% View()
-
 df_q <-
   df %>%
   mutate(date = floor_date(date, unit = 'quarter')) %>%
