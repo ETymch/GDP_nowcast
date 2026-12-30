@@ -11,7 +11,7 @@ rst_get <- function(
   # а не в данных - сами строки целы. Лечится одной строкой:
   if (.Platform$OS.type == "windows") Sys.setlocale("LC_CTYPE", "Russian_Russia.utf8")
   
-  token <- "rst_gO2NyfKZ-C_97Dhpkp6w6GkAyTpACWtk6GkQUcK8t9I"
+  token <- ""
   resp <- GET(
     "https://rustata.ru/api/v1/data",
     query = list(dataset = indicator, class = class,
